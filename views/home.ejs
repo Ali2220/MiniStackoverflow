@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHelp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-900">
+    <!-- Hero Section -->
+    <section
+      class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white rounded-3xl shadow-xl m-6"
+    >
+      <div class="container mx-auto px-6 py-16 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+          Welcome to DevHelp!
+        </h1>
+        <p class="text-lg md:text-2xl mb-6">
+          The best place for developers to ask questions and share knowledge.
+        </p>
+        <p class="mb-8 text-gray-100">
+          Whether you're stuck on a bug or want to help others, you're in the
+          right place.
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex justify-center gap-4">
+          <a
+            href="/questions"
+            class="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl shadow hover:scale-105 transition"
+          >
+            Explore Questions
+          </a>
+          <a
+            href="/questions/new"
+            class="px-6 py-3 bg-yellow-400 text-gray-900 font-semibold rounded-xl shadow hover:scale-105 transition"
+          >
+            Ask a Question
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Cards -->
+    <section class="container mx-auto px-6 py-12 grid md:grid-cols-2 gap-8">
+      <!-- Card 1 -->
+      <div
+        class="bg-gray-900 text-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition h-full"
+      >
+        <h3 class="text-2xl font-bold mb-4">Have a Question?</h3>
+        <p class="text-gray-300">
+          Don’t get stuck on a problem for hours. Post your question and let the
+          community help you find a quick solution. Our platform is built for
+          collaboration and learning.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div
+        class="bg-white text-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition h-full"
+      >
+        <h3 class="text-2xl font-bold mb-4">Share Your Knowledge</h3>
+        <p class="text-gray-600">
+          Are you an experienced developer? Help others by answering their
+          questions. It’s a great way to solidify your own understanding, build
+          your reputation, and give back to the community.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
