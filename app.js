@@ -3,6 +3,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
 const session = require("express-session");
+const flash = require('connect-flash')
 const MongoStore = require("connect-mongo");
 const methodOverride = require("method-override");
 const logger = require('morgan')
@@ -17,7 +18,7 @@ mongoose
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
-app.use(logger('dev'))
+// app.use(logger('dev'))
 app.use(express.json()); // jo bhi client (browser) JSON data bheje, use samajh lo aur JavaScript object mai convert kar do.
 app.use(express.urlencoded({ extended: true })); // form data parse krne ke liye
 app.use(express.static(path.join(__dirname, "public"))); // static files serve krne ke liye
@@ -36,6 +37,7 @@ app.use(
     },
   })
 );
+app.use(flash())
 
 // Middleware to make user data available in all templates
 app.use((req, res, next) => {
