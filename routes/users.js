@@ -29,7 +29,6 @@ router.post("/register", async (req, res) => {
           { email: user.email, id: user._id },
           process.env.JWT_KEY
         );
-        res.cookie("token", token);
       });
     });
 
@@ -67,5 +66,10 @@ router.post("/login", async (req, res) => {
     }
   });
 });
+
+router.get('/logout', (req, res) => {
+    res.clearCookie('token')
+    res.redirect('/users/login')
+})
 
 module.exports = router;

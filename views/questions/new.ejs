@@ -1,1 +1,67 @@
-<!-- Naya sawal poochne ka form -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ask Your Question</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-6 text-white shadow-lg"
+    >
+      <h1 class="text-3xl font-bold text-center">Ask a New Question</h1>
+    </header>
+
+    <!-- Form Section -->
+    <main class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow-lg">
+      <form action="/questions" method="POST" class="space-y-6">
+        <!-- Title -->
+        <div>
+          <label for="title" class="block text-gray-700 font-medium mb-2"
+            >Title</label
+          >
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="What's your programming question?"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          />
+          <p class="text-sm text-gray-500 mt-1">
+            Be specific and imagine you’re asking another developer.
+          </p>
+        </div>
+
+        <!-- Body -->
+        <div>
+          <label for="body" class="block text-gray-700 font-medium mb-2"
+            >Body</label
+          >
+          <textarea
+            id="body"
+            name="body"
+            rows="8"
+            placeholder="Include all the information someone would need to answer your question..."
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          ></textarea>
+          <p class="text-sm text-gray-500 mt-1">
+            Include details like what you tried, what you expected, and what
+            happened instead.
+          </p>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 rounded-lg font-semibold shadow-md hover:opacity-90 transition"
+        >
+          Post Your Question
+        </button>
+      </form>
+    </main>
+  </body>
+</html>

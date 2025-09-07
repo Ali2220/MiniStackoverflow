@@ -1,1 +1,109 @@
-<!-- Ek single sawal aur uske jawab -->
+<!-- Show Question Page -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Show Question</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-6 text-white shadow-lg"
+    >
+      <h1 class="text-3xl font-bold text-center">Question Details</h1>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg">
+      <!-- Question Section -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">
+          <%= question.title %>
+        </h2>
+        <p class="text-gray-600 mb-4">
+          Asked by:
+          <span class="font-medium text-indigo-600"
+            ><%= question.author.email %></span
+          >
+        </p>
+        <p class="text-gray-800 leading-relaxed"><%= question.body %></p>
+
+        <!-- Edit/Delete Buttons -->
+        <% if(user && question.author._id.toString() == user.id.toString()){ %>
+        <div class="flex gap-4 mt-6">
+          <a
+            href="/questions/<%= question._id %>/edit"
+            class="px-4 py-2 bg-yellow-500 text-white rounded-lg shadow hover:bg-yellow-600 transition"
+            >Edit Question</a
+          >
+          <form
+            action="/questions/<%= question._id %>/delete"
+            method="post"
+            class="inline"
+          >
+            <button
+              class="px-4 py-2 bg-red-500 text-white rounded-lg shadow hover:bg-red-600 transition"
+            >
+              Delete Question
+            </button>
+          </form>
+        </div>
+        <% } %>
+      </div>
+
+      <hr class="my-8" />
+
+      <!-- Post your Answer Form -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Your Answer</h3>
+        <form
+          action="/questions/<%= question._id %>/answers"
+          method="post"
+          class="space-y-4"
+        >
+          <textarea
+            name="text"
+            id="text"
+            rows="5"
+            required
+            class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            placeholder="Write your answer here..."
+          ></textarea>
+          <button
+            type="submit"
+            class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg shadow hover:opacity-90 transition"
+          >
+            Post Answer
+          </button>
+        </form>
+      </div>
+
+      <!-- Answers List -->
+      <div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Answers</h3>
+        <% if(question.answers && question.answers.length){ %>
+        <div class="space-y-4">
+          <% for(let answer of question.answers){ %>
+          <div
+            class="p-4 bg-gray-50 border border-gray-200 rounded-lg shadow-sm"
+          >
+            <p class="text-gray-800"><%= answer.text %></p>
+            <small class="block mt-2 text-gray-500"
+              >Answered by:
+              <span class="font-medium text-indigo-600"
+                ><%= answer.author.email %></span
+              ></small
+            >
+          </div>
+          <% } %>
+        </div>
+        <% } else{ %>
+        <p class="text-gray-600 italic">
+          There are no answers to this question yet.
+        </p>
+        <% } %>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,1 +1,56 @@
-<!-- Saare questions ki list -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 shadow-lg p-6 text-white text-center"
+    >
+      <h1 class="text-3xl font-bold">All Questions</h1>
+      <a
+        href="/questions/new"
+        class="inline-block mt-4 px-5 py-2 bg-white text-indigo-600 font-semibold rounded-lg shadow-md hover:bg-indigo-100 transition"
+      >
+        Ask a New Question
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto mt-10 px-4">
+      <% if(questions.length > 0){ %>
+      <div class="grid gap-6">
+        <% questions.forEach(function(question){ %>
+        <div
+          class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition"
+        >
+          <h2 class="text-xl font-semibold text-indigo-600 hover:underline">
+            <a href="/questions/<%= question._id %>"><%= question.title %></a>
+          </h2>
+          <p class="text-gray-600 text-sm mt-2">
+            Asked by:
+            <span class="font-medium text-gray-800">
+              <%= question.author ? question.author.email : 'Unknown User' %>
+            </span>
+          </p>
+        </div>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <p class="text-center text-gray-600 mt-10 text-lg">
+        No Questions found.
+        <a
+          href="/questions/new"
+          class="text-indigo-600 font-semibold hover:underline"
+        >
+          Be the first to ask!
+        </a>
+      </p>
+      <% } %>
+    </main>
+  </body>
+</html>

@@ -7,7 +7,7 @@ const flash = require('connect-flash')
 const MongoStore = require("connect-mongo");
 const methodOverride = require("method-override");
 const logger = require('morgan')
-
+const cookieParser = require('cookie-parser')
 const app = express();
 
 // DATABASE CONNECTION
@@ -20,10 +20,10 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 // app.use(logger('dev'))
 app.use(express.json()); // jo bhi client (browser) JSON data bheje, use samajh lo aur JavaScript object mai convert kar do.
+app.use(cookieParser())
 app.use(express.urlencoded({ extended: true })); // form data parse krne ke liye
 app.use(express.static(path.join(__dirname, "public"))); // static files serve krne ke liye
 app.use(methodOverride("_method")); // // PUT/DELETE requests ke liye
-
 app.use(
   session({
     resave: false,
@@ -57,5 +57,10 @@ app.use("/questions/:id/answers", answerRoutes); // Nested Routes
 app.get("/", (req, res) => {
   res.render("home");
 });
+
+app.listen(3000, () => {
+  console.log('Server is running on port 3000');
+  
+})
 
 module.exports = app
