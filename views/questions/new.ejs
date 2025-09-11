@@ -5,21 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ask Your Question</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+          sans-serif;
+      }
+    </style>
   </head>
-  <body class="bg-gray-100 min-h-screen">
+  <body class="bg-black text-white min-h-screen">
     <!-- Header -->
     <header
-      class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-6 text-white shadow-lg"
+      class="bg-gradient-to-r from-gray-900 via-black to-gray-900 p-6 text-center border-b border-gray-800 shadow-lg"
     >
-      <h1 class="text-3xl font-bold text-center">Ask a New Question</h1>
+      <h1 class="text-3xl font-bold tracking-tight">Ask a New Question</h1>
     </header>
 
     <!-- Form Section -->
-    <main class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow-lg">
-      <form action="/questions" method="POST" class="space-y-6">
+    <main class="max-w-3xl mx-auto mt-12 px-6">
+      <form
+        action="/questions"
+        method="POST"
+        class="bg-gray-900/60 backdrop-blur-sm border border-gray-800 p-8 rounded-2xl shadow-xl space-y-8"
+      >
         <!-- Title -->
         <div>
-          <label for="title" class="block text-gray-700 font-medium mb-2"
+          <label for="title" class="block text-gray-300 font-medium mb-2"
             >Title</label
           >
           <input
@@ -28,16 +39,16 @@
             name="title"
             placeholder="What's your programming question?"
             required
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            class="w-full px-4 py-3 bg-gray-800 text-white border border-gray-700 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
           />
-          <p class="text-sm text-gray-500 mt-1">
+          <p class="text-sm text-gray-500 mt-2">
             Be specific and imagine you’re asking another developer.
           </p>
         </div>
 
         <!-- Body -->
         <div>
-          <label for="body" class="block text-gray-700 font-medium mb-2"
+          <label for="body" class="block text-gray-300 font-medium mb-2"
             >Body</label
           >
           <textarea
@@ -46,18 +57,19 @@
             rows="8"
             placeholder="Include all the information someone would need to answer your question..."
             required
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            class="w-full px-4 py-3 bg-gray-800 text-white border border-gray-700 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
           ></textarea>
-          <p class="text-sm text-gray-500 mt-1">
+          <p class="text-sm text-gray-500 mt-2">
             Include details like what you tried, what you expected, and what
             happened instead.
           </p>
         </div>
 
         <!-- Submit Button -->
+        <!-- Submit Button -->
         <button
           type="submit"
-          class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 rounded-lg font-semibold shadow-md hover:opacity-90 transition"
+          class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-lg font-semibold shadow-lg border border-green-400/30 hover:opacity-90 transition hover:shadow-green-500/30"
         >
           Post Your Question
         </button>

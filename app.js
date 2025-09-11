@@ -3,11 +3,11 @@ const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
 const session = require("express-session");
-const flash = require('connect-flash')
+const flash = require("connect-flash");
 const MongoStore = require("connect-mongo");
 const methodOverride = require("method-override");
-const logger = require('morgan')
-const cookieParser = require('cookie-parser')
+const logger = require("morgan");
+const cookieParser = require("cookie-parser");
 const app = express();
 
 // DATABASE CONNECTION
@@ -20,7 +20,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 // app.use(logger('dev'))
 app.use(express.json()); // jo bhi client (browser) JSON data bheje, use samajh lo aur JavaScript object mai convert kar do.
-app.use(cookieParser())
+app.use(cookieParser());
 app.use(express.urlencoded({ extended: true })); // form data parse krne ke liye
 app.use(express.static(path.join(__dirname, "public"))); // static files serve krne ke liye
 app.use(methodOverride("_method")); // // PUT/DELETE requests ke liye
@@ -37,7 +37,7 @@ app.use(
     },
   })
 );
-app.use(flash())
+app.use(flash());
 
 // Middleware to make user data available in all templates
 app.use((req, res, next) => {
@@ -59,8 +59,7 @@ app.get("/", (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log('Server is running on port 3000');
-  
-})
+  console.log("Server is running on port 3000");
+});
 
-module.exports = app
+module.exports = app;

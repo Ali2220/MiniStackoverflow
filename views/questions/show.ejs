@@ -6,35 +6,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Show Question</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+          sans-serif;
+      }
+    </style>
   </head>
-  <body class="bg-gray-100 min-h-screen">
+  <body class="bg-black text-white min-h-screen">
     <!-- Header -->
     <header
-      class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-6 text-white shadow-lg"
+      class="bg-gradient-to-r from-gray-900 via-black to-gray-900 p-6 text-center border-b border-gray-800 shadow-lg"
     >
-      <h1 class="text-3xl font-bold text-center">Question Details</h1>
+      <h1 class="text-3xl font-bold tracking-tight">Question Details</h1>
     </header>
 
-    <main class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg">
+    <!-- Main -->
+    <main class="max-w-4xl mx-auto mt-12 px-6 space-y-10">
       <!-- Question Section -->
-      <div class="mb-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-2">
+      <div
+        class="bg-gray-900/60 backdrop-blur-sm border border-gray-800 p-8 rounded-2xl shadow-xl"
+      >
+        <h2 class="text-2xl font-semibold text-indigo-400 mb-3">
           <%= question.title %>
         </h2>
-        <p class="text-gray-600 mb-4">
+        <p class="text-gray-400 mb-4">
           Asked by:
-          <span class="font-medium text-indigo-600"
+          <span class="font-medium text-gray-200"
             ><%= question.author.email %></span
           >
         </p>
-        <p class="text-gray-800 leading-relaxed"><%= question.body %></p>
+        <p class="text-gray-300 leading-relaxed"><%= question.body %></p>
 
         <!-- Edit/Delete Buttons -->
         <% if(user && question.author._id.toString() == user.id.toString()){ %>
         <div class="flex gap-4 mt-6">
           <a
             href="/questions/<%= question._id %>/edit"
-            class="px-4 py-2 bg-yellow-500 text-white rounded-lg shadow hover:bg-yellow-600 transition"
+            class="px-5 py-2 bg-yellow-500/90 text-black font-medium rounded-lg shadow hover:bg-yellow-400 transition"
             >Edit Question</a
           >
           <form
@@ -43,7 +53,7 @@
             class="inline"
           >
             <button
-              class="px-4 py-2 bg-red-500 text-white rounded-lg shadow hover:bg-red-600 transition"
+              class="px-5 py-2 bg-red-600/90 text-white font-medium rounded-lg shadow hover:bg-red-500 transition"
             >
               Delete Question
             </button>
@@ -52,11 +62,11 @@
         <% } %>
       </div>
 
-      <hr class="my-8" />
-
-      <!-- Post your Answer Form -->
-      <div class="mb-8">
-        <h3 class="text-xl font-semibold text-gray-900 mb-4">Your Answer</h3>
+      <!-- Answer Form -->
+      <div
+        class="bg-gray-900/60 backdrop-blur-sm border border-gray-800 p-8 rounded-2xl shadow-xl"
+      >
+        <h3 class="text-xl font-semibold text-indigo-400 mb-4">Your Answer</h3>
         <form
           action="/questions/<%= question._id %>/answers"
           method="post"
@@ -67,12 +77,12 @@
             id="text"
             rows="5"
             required
-            class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            class="w-full bg-gray-800 text-white border border-gray-700 rounded-lg p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
             placeholder="Write your answer here..."
           ></textarea>
           <button
             type="submit"
-            class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg shadow hover:opacity-90 transition"
+            class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-lg font-semibold shadow-md hover:opacity-90 transition border border-green-400/30 hover:shadow-green-500/30"
           >
             Post Answer
           </button>
@@ -80,18 +90,20 @@
       </div>
 
       <!-- Answers List -->
-      <div>
-        <h3 class="text-xl font-semibold text-gray-900 mb-4">Answers</h3>
+      <div
+        class="bg-gray-900/60 backdrop-blur-sm border border-gray-800 p-8 rounded-2xl shadow-xl"
+      >
+        <h3 class="text-xl font-semibold text-indigo-400 mb-4">Answers</h3>
         <% if(question.answers && question.answers.length){ %>
         <div class="space-y-4">
           <% for(let answer of question.answers){ %>
           <div
-            class="p-4 bg-gray-50 border border-gray-200 rounded-lg shadow-sm"
+            class="p-4 bg-gray-800/80 border border-gray-700 rounded-lg shadow-sm"
           >
-            <p class="text-gray-800"><%= answer.text %></p>
-            <small class="block mt-2 text-gray-500"
+            <p class="text-gray-200"><%= answer.text %></p>
+            <small class="block mt-2 text-gray-400"
               >Answered by:
-              <span class="font-medium text-indigo-600"
+              <span class="font-medium text-indigo-400"
                 ><%= answer.author.email %></span
               ></small
             >
@@ -99,7 +111,7 @@
           <% } %>
         </div>
         <% } else{ %>
-        <p class="text-gray-600 italic">
+        <p class="text-gray-500 italic">
           There are no answers to this question yet.
         </p>
         <% } %>

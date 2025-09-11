@@ -5,35 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DevHelp</title>
     <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-gray-100 text-gray-900">
-    <!-- Hero Section -->
-    <section
-      class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white rounded-3xl shadow-xl m-6"
-    >
-      <div class="container mx-auto px-6 py-16 text-center">
-        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
-          Welcome to DevHelp!
-        </h1>
-        <p class="text-lg md:text-2xl mb-6">
-          The best place for developers to ask questions and share knowledge.
-        </p>
-        <p class="mb-8 text-gray-100">
-          Whether you're stuck on a bug or want to help others, you're in the
-          right place.
-        </p>
+    <style>
+      /* Import modern font */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
 
-        <!-- Buttons -->
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-[#0A0A0A] text-gray-200">
+    <!-- Hero Section -->
+    <section class="border-b border-gray-800">
+      <div class="container mx-auto px-6 py-20 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">
+          Welcome to <span class="text-indigo-400">DevHelp</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-400 mb-6 max-w-2xl mx-auto">
+          The clean, modern space for developers to ask questions & share
+          knowledge.
+        </p>
         <div class="flex justify-center gap-4">
           <a
             href="/questions"
-            class="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl shadow hover:scale-105 transition"
+            class="px-6 py-3 bg-indigo-500 text-white font-medium rounded-lg hover:bg-indigo-600 transition"
           >
             Explore Questions
           </a>
           <a
             href="/questions/new"
-            class="px-6 py-3 bg-yellow-400 text-gray-900 font-semibold rounded-xl shadow hover:scale-105 transition"
+            class="px-6 py-3 bg-gray-800 text-gray-200 font-medium rounded-lg border border-gray-700 hover:bg-gray-700 transition"
           >
             Ask a Question
           </a>
@@ -41,29 +42,29 @@
       </div>
     </section>
 
-    <!-- Info Cards -->
-    <section class="container mx-auto px-6 py-12 grid md:grid-cols-2 gap-8">
+    <!-- Info Section -->
+    <section class="container mx-auto px-6 py-16 grid md:grid-cols-2 gap-8">
       <!-- Card 1 -->
       <div
-        class="bg-gray-900 text-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition h-full"
+        class="bg-[#111111] border border-gray-800 p-8 rounded-xl hover:border-gray-700 transition"
       >
-        <h3 class="text-2xl font-bold mb-4">Have a Question?</h3>
-        <p class="text-gray-300">
-          Don’t get stuck on a problem for hours. Post your question and let the
-          community help you find a quick solution. Our platform is built for
-          collaboration and learning.
+        <h3 class="text-xl font-semibold mb-3 text-white">Have a Question?</h3>
+        <p class="text-gray-400 leading-relaxed">
+          Don’t get stuck for hours. Post your question and get help from the
+          community. Learn, collaborate, and grow together.
         </p>
       </div>
 
       <!-- Card 2 -->
       <div
-        class="bg-white text-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition h-full"
+        class="bg-[#111111] border border-gray-800 p-8 rounded-xl hover:border-gray-700 transition"
       >
-        <h3 class="text-2xl font-bold mb-4">Share Your Knowledge</h3>
-        <p class="text-gray-600">
-          Are you an experienced developer? Help others by answering their
-          questions. It’s a great way to solidify your own understanding, build
-          your reputation, and give back to the community.
+        <h3 class="text-xl font-semibold mb-3 text-white">
+          Share Your Knowledge
+        </h3>
+        <p class="text-gray-400 leading-relaxed">
+          Help others by answering their questions. Build your reputation, and
+          give back to the developer community.
         </p>
       </div>
     </section>

@@ -37,4 +37,22 @@ router.get("/:id", isLoggedIn, async (req, res) => {
   res.render("questions/show", { question, user });
 });
 
+router.get("/:id/edit", isLoggedIn, async (req, res) => {
+  const question = await questionModel.findById(req.params.id);
+  res.render("questions/edit", { question });
+});
+
+router.post("/:id/update", isLoggedIn, async (req, res) => {
+  const { title, body } = req.body;
+  const question = await questionModel.findOneAndUpdate(
+    { _id: req.params.id },
+    { title, body },
+    { new: true }
+  );
+
+  const id = req.params.id;
+
+  res.redirect(`/questions/${id}`);
+});
+
 module.exports = router;
