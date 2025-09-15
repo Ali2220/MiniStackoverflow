@@ -20,21 +20,44 @@
       </a>
     </header>
 
+    <!-- Search Form -->
+    <form
+      action="/questions/search"
+      method="get"
+      class="max-w-2xl mx-auto mt-8 flex items-center gap-3 px-4"
+    >
+      <!-- Input -->
+      <input
+        type="text"
+        name="query"
+        placeholder="Search questions..."
+        class="flex-1 px-4 py-3 bg-gray-900 text-white placeholder-gray-500 border border-gray-800 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none shadow-sm"
+      />
+
+      <!-- Button -->
+      <button
+        type="submit"
+        class="px-6 py-3 bg-white text-black font-semibold rounded-xl shadow-md hover:opacity-90 transition"
+      >
+        Search
+      </button>
+    </form>
+
     <!-- Main Content -->
     <main class="max-w-3xl mx-auto mt-12 px-6">
       <% if(questions.length > 0){ %>
       <div class="space-y-6">
-        <% questions.forEach(function(question){ %>
+        <% questions.forEach(function(questions){ %>
         <div
           class="bg-gray-900/60 backdrop-blur-sm border border-gray-800 p-6 rounded-2xl shadow-lg hover:border-indigo-500 hover:shadow-xl transition"
         >
           <h2 class="text-xl font-semibold text-indigo-400 hover:underline">
-            <a href="/questions/<%= question._id %>"><%= question.title %></a>
+            <a href="/questions/<%= questions._id %>"><%= questions.title %></a>
           </h2>
           <p class="text-gray-400 text-sm mt-2">
             Asked by:
             <span class="font-medium text-gray-200">
-              <%= question.author ? question.author.email : 'Unknown User' %>
+              <%= questions.author ? questions.author.email : 'Unknown User' %>
             </span>
           </p>
         </div>
@@ -42,7 +65,7 @@
       </div>
       <% } else { %>
       <p class="text-center text-gray-400 mt-20 text-lg">
-        No questions found.  
+        No questions found.
         <a
           href="/questions/new"
           class="text-indigo-400 font-semibold hover:underline"
