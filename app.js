@@ -19,7 +19,7 @@ mongoose
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 // app.use(logger('dev'))
-app.use(express.json()); // jo bhi client (browser) JSON data bheje, use samajh lo aur JavaScript object mai convert kar do.
+app.use(express.json()); 
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true })); // form data parse krne ke liye
 app.use(express.static(path.join(__dirname, "public"))); // static files serve krne ke liye
